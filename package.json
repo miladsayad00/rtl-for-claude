@@ -8,6 +8,7 @@
   "engines": { "node": ">=22.13" },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test core/bidi.test.ts"
+    "test": "node --test core/bidi.test.ts",
+    "readme": "node scripts/mark-readme.ts"
   }
 }
