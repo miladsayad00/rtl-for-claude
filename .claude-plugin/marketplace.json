@@ -1,0 +1,14 @@
+{
+  "name": "rtl-fixer",
+  "owner": {
+    "name": "miladsayad00"
+  },
+  "description": "Right-to-left layout fixes for every RTL language in Claude Code.",
+  "plugins": [
+    {
+      "name": "rtl-fixer",
+      "source": "./claude-code-plugin",
+      "description": "Correct right-to-left layout for Persian, Arabic, Hebrew, Urdu and every RTL language in Claude Code chats."
+    }
+  ]
+}

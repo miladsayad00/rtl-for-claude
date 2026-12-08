@@ -1,0 +1,33 @@
+/* rtl-for-claude for claude.ai */
+
+/* Blocks follow the direction the script decided, whatever the page set. */
+html[data-rtlfix-on] [data-rtlfix] {
+  text-align: start !important;
+  unicode-bidi: isolate;
+}
+
+/* Code blocks are always left-to-right. */
+html[data-rtlfix-on] [data-rtlfix='rtl'] pre,
+html[data-rtlfix-on] [data-rtlfix='rtl'] pre * {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Inline code inside RTL text keeps its own order and does not drag
+   neighbouring punctuation around. */
+html[data-rtlfix-on] [data-rtlfix='rtl'] :not(pre) > code,
+html[data-rtlfix-on] [data-rtlfix='rtl'] kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Math stays LTR. */
+html[data-rtlfix-on] [data-rtlfix='rtl'] .katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Persian-friendly line height in RTL blocks. */
+html[data-rtlfix-on] [data-rtlfix='rtl']:is(p, li, dd, td, th) {
+  line-height: 1.85;
+}

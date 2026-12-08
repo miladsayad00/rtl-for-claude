@@ -1,0 +1,6 @@
+{
+  "enabled": { "message": "Fix right-to-left layout" },
+  "threshold": { "message": "Sensitivity" },
+  "thresholdHint": { "message": "Share of RTL words that makes a paragraph right-to-left. Lower = flips sooner." },
+  "about": { "message": "Paragraph direction is decided from the share of words in each script, not the first letter." }
+}

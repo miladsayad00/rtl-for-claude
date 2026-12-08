@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.claude-plugin/types/
+claude-code-plugin/.claude-plugin/types/
+.DS_Store
+*.log
+.claude/

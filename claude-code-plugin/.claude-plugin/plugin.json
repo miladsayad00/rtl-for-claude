@@ -1,0 +1,29 @@
+{
+  "name": "rtl-fixer",
+  "version": "1.0.0",
+  "description": "Correct right-to-left layout for Persian, Arabic, Hebrew, Urdu, Kurdish, Pashto and every RTL language in Claude Code, even when a paragraph starts with an English word.",
+  "author": {
+    "name": "miladsayad00",
+    "url": "https://github.com/miladsayad00"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rtl",
+    "right-to-left",
+    "bidi",
+    "persian",
+    "farsi",
+    "arabic",
+    "hebrew",
+    "urdu",
+    "kurdish",
+    "pashto",
+    "sindhi",
+    "uyghur",
+    "yiddish",
+    "dhivehi",
+    "syriac"
+  ],
+  "homepage": "https://github.com/miladsayad00/rtl-for-claude",
+  "repository": "https://github.com/miladsayad00/rtl-for-claude"
+}
