@@ -22,7 +22,10 @@ Persian (Farsi) · Arabic · Hebrew · Urdu · Kurdish · Pashto · Sindhi · Uy
 
 Browsers and chat renderers choose each paragraph's direction from its **first strong letter** (the Unicode `dir="auto"` rule). So when a right-to-left paragraph starts with an English word, the whole paragraph flips to left-to-right:
 
-> React یک کتابخانه برای ساخت رابط کاربری است ← shown left-aligned, punctuation in the wrong place
+<table>
+<tr><th>With the first-letter rule (wrong)</th><th>With RTL for Claude (right)</th></tr>
+<tr><td dir="ltr" align="left">React یک کتابخانه برای ساخت رابط کاربری است.</td><td dir="rtl" align="right">React یک کتابخانه برای ساخت رابط کاربری است.</td></tr>
+</table>
 
 In technical conversations with Claude this happens all the time: product names, commands and code terms open sentences constantly.
 
@@ -35,14 +38,15 @@ RTL for Claude decides each paragraph's direction from the **share of words in e
 3. **RTL wins at 30% of words.** In technical RTL writing the grammar is RTL while many nouns are English, so a lower bar is right. A single RTL word inside an English sentence does not flip it.
 4. **Letter-less paragraphs inherit.** A line of just numbers or code takes the direction of the message, list or table around it.
 
-| Text | `dir="auto"` | RTL for Claude |
-|---|---|---|
-| React یک کتابخانه است | LTR ❌ | RTL ✅ |
-| Run `npm install` و بعد Docker رو up کن | LTR ❌ | RTL ✅ |
-| JavaScript هي لغة برمجة شائعة | LTR ❌ | RTL ✅ |
-| React היא ספרייה לבניית ממשקים | LTR ❌ | RTL ✅ |
-| The word سلام means hello | LTR ✅ | LTR ✅ |
-| A code block inside an RTL reply | – | always LTR ✅ |
+<table>
+<tr><th>Text</th><th><code>dir="auto"</code></th><th>RTL for Claude</th></tr>
+<tr><td dir="rtl" align="right">React یک کتابخانه است</td><td>LTR ❌</td><td>RTL ✅</td></tr>
+<tr><td dir="rtl" align="right">Run <code>npm install</code> و بعد Docker رو up کن</td><td>LTR ❌</td><td>RTL ✅</td></tr>
+<tr><td dir="rtl" align="right">JavaScript هي لغة برمجة شائعة</td><td>LTR ❌</td><td>RTL ✅</td></tr>
+<tr><td dir="rtl" align="right">React היא ספרייה לבניית ממשקים</td><td>LTR ❌</td><td>RTL ✅</td></tr>
+<tr><td dir="ltr" align="left">The word سلام means hello</td><td>LTR ✅</td><td>LTR ✅</td></tr>
+<tr><td>A code block inside an RTL reply</td><td>–</td><td>always LTR ✅</td></tr>
+</table>
 
 ## Supported languages
 
@@ -150,9 +154,43 @@ npm run build   # generate the plugin and extension copies, icons, dist/
 
 **RTL for Claude** متن‌های فارسی را در Claude درست راست‌چین می‌کند، حتی وقتی پاراگراف با یک کلمهٔ انگلیسی شروع شود. جهت هر پاراگراف از نسبت کلمه‌های فارسی و انگلیسی تعیین می‌شود، نه از حرف اول. کد، لینک و مسیر فایل در این شمارش حساب نمی‌شوند و بلوک‌های کد همیشه چپ‌چین می‌مانند.
 
-- **برای Claude Code** (ترمینال، تب Code اپ دسکتاپ، VS Code): دستور `/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude` را اجرا کنید. در اپ دسکتاپ: دکمهٔ **+** کنار باکس پیام ← **Plugins** ← **Add marketplace**.
-- **برای claude.ai در مرورگر**: فایل zip افزونه را از بخش [Releases](../../releases/latest) بگیرید و با **Load unpacked** در `chrome://extensions` نصب کنید، یا نسخهٔ userscript را با Tampermonkey نصب کنید.
-- تب **Chat** اپ دسکتاپ اجازهٔ نصب افزونه نمی‌دهد. برای آن از claude.ai در مرورگر استفاده کنید.
+### نصب روی Claude Code (ترمینال، تب Code اپ دسکتاپ، VS Code)
+
+در ترمینال Claude Code این دستور را اجرا کنید:
+
+</div>
+
+```
+/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude
+```
+
+<div dir="rtl">
+
+در اپ دسکتاپ:
+
+1. در تب **Code**، روی دکمهٔ **+** کنار باکس پیام بزنید و **Plugins** را انتخاب کنید.
+2. گزینهٔ **Add marketplace** را بزنید و این آدرس را وارد کنید:
+
+</div>
+
+```
+miladsayad00/rtl-for-claude
+```
+
+<div dir="rtl">
+
+3. کنار پلاگین **rtl-fixer** روی **Add plugin** بزنید.
+
+### نصب روی claude.ai در مرورگر
+
+1. فایل zip افزونه را از صفحهٔ [Releases](../../releases/latest) دانلود و از حالت فشرده خارج کنید.
+2. صفحهٔ افزونه‌های مرورگر را باز کنید (در کروم: منوی Extensions، گزینهٔ Manage extensions).
+3. گزینهٔ **Developer mode** را روشن کنید.
+4. روی **Load unpacked** بزنید و پوشهٔ افزونه را انتخاب کنید.
+
+نسخهٔ userscript هم برای Tampermonkey و Violentmonkey در همان صفحهٔ Releases هست.
+
+> تب **Chat** اپ دسکتاپ اجازهٔ نصب افزونه نمی‌دهد. برای چت فارسی از claude.ai در مرورگر استفاده کنید.
 
 این پروژه **متن‌باز و رایگان** است (لایسنس MIT). هیچ داده‌ای جمع‌آوری یا ارسال نمی‌شود.
 
@@ -164,8 +202,17 @@ npm run build   # generate the plugin and extension copies, icons, dist/
 
 يعرض **RTL for Claude** النصوص العربية في Claude من اليمين إلى اليسار بشكل صحيح، حتى عندما تبدأ الفقرة بكلمة إنجليزية. يُحدَّد اتجاه كل فقرة بنسبة الكلمات في كل لغة، لا بالحرف الأول، وتبقى كتل الشيفرة دائمًا من اليسار إلى اليمين.
 
-- **في Claude Code**: نفّذ الأمر `/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude`
-- **في claude.ai**: حمّل الإضافة من [الإصدارات](../../releases/latest) وثبّتها عبر **Load unpacked**، أو استخدم السكربت مع Tampermonkey.
+**في Claude Code** نفّذ الأمر التالي:
+
+</div>
+
+```
+/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude
+```
+
+<div dir="rtl">
+
+**في claude.ai**: حمّل الإضافة من صفحة [الإصدارات](../../releases/latest)، ثم فعّل **Developer mode** في صفحة الإضافات وثبّتها عبر **Load unpacked**، أو استخدم السكربت مع Tampermonkey.
 
 المشروع **مفتوح المصدر ومجاني** (رخصة MIT) ولا يجمع أي بيانات.
 
@@ -177,8 +224,17 @@ npm run build   # generate the plugin and extension copies, icons, dist/
 
 **RTL for Claude** מציג טקסט עברי ב-Claude מימין לשמאל כראוי, גם כשהפסקה מתחילה במילה באנגלית. כיוון כל פסקה נקבע לפי יחס המילים בכל שפה ולא לפי האות הראשונה, ובלוקי קוד נשארים תמיד משמאל לימין.
 
-- **ב-Claude Code**: הריצו `/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude`
-- **ב-claude.ai**: הורידו את התוסף מ[הגרסאות](../../releases/latest) והתקינו דרך **Load unpacked**, או השתמשו בסקריפט עם Tampermonkey.
+**ב-Claude Code** הריצו את הפקודה:
+
+</div>
+
+```
+/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude
+```
+
+<div dir="rtl">
+
+**ב-claude.ai**: הורידו את התוסף מדף [הגרסאות](../../releases/latest), הפעילו **Developer mode** בדף התוספים והתקינו דרך **Load unpacked**, או השתמשו בסקריפט עם Tampermonkey.
 
 הפרויקט **בקוד פתוח וחינמי** (רישיון MIT) ואינו אוסף מידע.
 
@@ -190,8 +246,17 @@ npm run build   # generate the plugin and extension copies, icons, dist/
 
 **RTL for Claude** اردو متن کو Claude میں درست طور پر دائیں سے بائیں دکھاتا ہے، چاہے پیراگراف انگریزی لفظ سے شروع ہو۔ ہر پیراگراف کی سمت الفاظ کے تناسب سے طے ہوتی ہے، پہلے حرف سے نہیں، اور کوڈ بلاک ہمیشہ بائیں سے دائیں رہتے ہیں۔
 
-- **Claude Code میں**: `/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude` چلائیں
-- **claude.ai میں**: [ریلیزز](../../releases/latest) سے ایکسٹینشن ڈاؤن لوڈ کر کے **Load unpacked** سے انسٹال کریں، یا Tampermonkey کے ساتھ یوزر اسکرپٹ استعمال کریں۔
+**Claude Code میں** یہ کمانڈ چلائیں:
+
+</div>
+
+```
+/plugin install rtl-fixer --marketplace miladsayad00/rtl-for-claude
+```
+
+<div dir="rtl">
+
+**claude.ai میں**: [ریلیزز](../../releases/latest) کے صفحے سے ایکسٹینشن ڈاؤن لوڈ کریں، ایکسٹینشنز کے صفحے میں **Developer mode** آن کریں اور **Load unpacked** سے انسٹال کریں، یا Tampermonkey کے ساتھ یوزر اسکرپٹ استعمال کریں۔
 
 یہ منصوبہ **اوپن سورس اور مفت** ہے (MIT لائسنس) اور کوئی ڈیٹا جمع نہیں کرتا۔
 
